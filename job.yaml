@@ -1,0 +1,40 @@
+
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: cats-vs-dogs-report
+spec:
+  backoffLimit: 2
+  template:
+    spec:
+      restartPolicy: Never
+      nodeSelector:
+        kubernetes.io/hostname: desktop-worker
+      containers:
+        - name: vote-report
+          image: cats-vs-dogs:v2
+          imagePullPolicy: IfNotPresent
+          command:
+            - python
+            - -c
+            - |
+              import sqlite3
+
+              conn = sqlite3.connect("/data/votes.db")
+              cursor = conn.cursor()
+
+              cursor.execute("SELECT animal, count FROM votes")
+              results = cursor.fetchall()
+
+              print("CATS VS DOGS VOTING REPORT")
+              for animal, count in results:
+                  print(f"{animal}: {count} votes")
+
+              conn.close()
+          volumeMounts:
+            - name: vote-storage
+              mountPath: /data
+      volumes:
+        - name: vote-storage
+          persistentVolumeClaim:
+            claimName: cats-vs-dogs-pvc

@@ -1,0 +1,44 @@
+
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: cats-vs-dogs-maintenance
+spec:
+  schedule: "*/1 * * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: Never
+          nodeSelector:
+            kubernetes.io/hostname: desktop-worker
+          containers:
+            - name: database-maintenance
+              image: cats-vs-dogs:v2
+              imagePullPolicy: IfNotPresent
+              command:
+                - python
+                - -c
+                - |
+                  import sqlite3
+
+                  conn = sqlite3.connect("/data/votes.db")
+                  cursor = conn.cursor()
+
+                  cursor.execute("PRAGMA integrity_check")
+                  result = cursor.fetchone()[0]
+
+                  print("DATABASE MAINTENANCE REPORT")
+                  print("Database integrity:", result)
+
+                  conn.close()
+              volumeMounts:
+                - name: vote-storage
+                  mountPath: /data
+          volumes:
+            - name: vote-storage
+              persistentVolumeClaim:
+                claimName: cats-vs-dogs-pvc

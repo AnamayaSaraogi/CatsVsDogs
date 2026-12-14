@@ -1,0 +1,9 @@
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cats-vs-dogs-config
+data:
+  APP_TITLE: "Cats vs Dogs Voting"
+  APP_SUBTITLE: "Choose your favourite animal!"
+  APP_VERSION: "2.0"

@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cats vs Dogs Voting</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f5fa;
+            margin: 0;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #26324a;
+            font-size: 36px;
+        }
+
+        p {
+            color: #64748b;
+            font-size: 17px;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: white;
+            width: 280px;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .animal {
+            font-size: 90px;
+        }
+
+        .card h2 {
+            color: #26324a;
+        }
+
+        .count {
+            font-size: 38px;
+            font-weight: bold;
+            color: #2563eb;
+            margin: 20px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .dog button {
+            background: #16a34a;
+        }
+
+        .dog button:hover {
+            background: #15803d;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🐾 Cats vs Dogs</h1>
+    <p>Which one is your favourite? Cast your vote!</p>
+    <p style="color: #16a34a; font-weight: bold;">Application Version 2.0</p>
+
+    <div class="container">
+
+        <div class="card">
+            <div class="animal">🐱</div>
+            <h2>Cats</h2>
+
+            <div class="count">{{ votes['cat'] }}</div>
+
+            <form action="/vote/cat" method="POST">
+                <button type="submit">Vote Cat</button>
+            </form>
+        </div>
+
+        <div class="card dog">
+            <div class="animal">🐶</div>
+            <h2>Dogs</h2>
+
+            <div class="count">{{ votes['dog'] }}</div>
+
+            <form action="/vote/dog" method="POST">
+                <button type="submit">Vote Dog</button>
+            </form>
+        </div>
+
+    </div>
+
+</body>
+</html>
