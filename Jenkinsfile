@@ -43,15 +43,19 @@ pipeline {
 
         stage('Deploy to Kubernetes') {
             steps {
-                bat 'kubectl set image deployment/cats-vs-dogs cats-vs-dogs=%IMAGE_NAME%:%IMAGE_TAG%'
-                bat 'kubectl rollout status deployment/cats-vs-dogs --timeout=180s'
+                withEnv(['PATH+KUBECTL=C:\\Users\\anamaya\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin']) {
+                    bat 'kubectl set image deployment/cats-vs-dogs cats-vs-dogs=%IMAGE_NAME%:%IMAGE_TAG%'
+                    bat 'kubectl rollout status deployment/cats-vs-dogs --timeout=180s'
+                }
             }
         }
 
         stage('Verify Deployment') {
             steps {
-                bat 'kubectl get pods -l app=cats-vs-dogs'
-                bat 'kubectl get deployment cats-vs-dogs'
+                withEnv(['PATH+KUBECTL=C:\\Users\\anamaya\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin']) {
+                    bat 'kubectl get pods -l app=cats-vs-dogs'
+                    bat 'kubectl get deployment cats-vs-dogs'
+                }
             }
         }
     }
