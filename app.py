@@ -5,7 +5,7 @@ import os
 
 app = Flask(__name__)
 
-DB_PATH = "/data/votes.db"
+DB_PATH = DB_PATH = os.environ.get("DB_PATH", "/data/votes.db")
 
 
 def initialize_database():
