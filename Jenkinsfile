@@ -16,12 +16,15 @@ pipeline {
             }
         }
 
+        
         stage('Automated Testing') {
             steps {
-                bat 'python -m pip install -r requirements.txt'
-                bat 'python -m pytest tests/ -v'
+                withEnv(['PATH+DOCKER=C:\\Users\\anamaya\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin']) {
+                    bat 'docker run --rm -e DB_PATH=/tmp/test.db %IMAGE_NAME%:%IMAGE_TAG% pytest tests/ -v'
+                }
             }
         }
+
 
         stage('Publish Docker Image') {
             steps {
