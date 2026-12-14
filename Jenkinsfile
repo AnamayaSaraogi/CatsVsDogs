@@ -7,6 +7,7 @@ pipeline {
         IMAGE_TAG = "${BUILD_NUMBER}"
         K8S_DEPLOYMENT = 'cats-vs-dogs'
         K8S_CONTAINER = 'cats-vs-dogs'
+        PATH+DOCKER = 'C:\\Users\\anamaya\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin'
     }
 
     stages {
